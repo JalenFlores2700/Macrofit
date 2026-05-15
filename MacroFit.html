@@ -1,0 +1,238 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500&display=swap');
+
+  .recipe-wrap { font-family: 'DM Sans', sans-serif; max-width: 680px; margin: 0 auto; padding: 0 0 3rem; }
+
+  .hero { position: relative; background: linear-gradient(135deg, #B85C38 0%, #8B3A1F 60%, #5C1E0A 100%); border-radius: var(--border-radius-lg); padding: 2.5rem 2rem 2rem; margin-bottom: 2rem; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -40px; right: -40px; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,0.05); }
+  .hero::after { content: ''; position: absolute; bottom: -30px; left: 30%; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,0.04); }
+
+  .badge { display: inline-block; background: rgba(255,255,255,0.18); color: #fff; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: #fff; margin: 0 0 6px; line-height: 1.2; }
+  .hero .subtitle { font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; color: rgba(255,255,255,0.75); margin: 0 0 1.5rem; }
+
+  .meta-row { display: flex; gap: 20px; flex-wrap: wrap; }
+  .meta-item { display: flex; flex-direction: column; }
+  .meta-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.55); font-weight: 500; }
+  .meta-val { font-size: 15px; font-weight: 500; color: #fff; }
+
+  .macro-bar-section { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+  .macro-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; }
+  .macro-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); }
+  .calorie-big { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: #B85C38; }
+  .calorie-label { font-size: 12px; color: var(--color-text-secondary); }
+
+  .macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1rem; }
+  .macro-card { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; text-align: center; }
+  .macro-card .amount { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+  .macro-card .unit { font-size: 11px; color: var(--color-text-secondary); }
+  .macro-card .name { font-size: 11px; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+  .macro-card.protein .amount { color: #B85C38; }
+  .macro-card.carbs .amount { color: #C4882A; }
+  .macro-card.fat .amount { color: #4A7C59; }
+
+  .bar-row { margin-bottom: 8px; }
+  .bar-label-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .bar-track { height: 6px; background: var(--color-background-secondary); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+  .bar-fill.protein { background: #B85C38; }
+  .bar-fill.carbs { background: #C4882A; }
+  .bar-fill.fat { background: #4A7C59; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .section-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem 1.5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 1rem; padding-bottom: 8px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+
+  .ingredient-list { list-style: none; margin: 0; padding: 0; }
+  .ingredient-list li { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); }
+  .ingredient-list li:last-child { border-bottom: none; }
+  .ingredient-list .qty { color: var(--color-text-secondary); font-weight: 500; }
+
+  .steps-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+  .step { display: flex; gap: 14px; padding: 10px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .step:last-child { border-bottom: none; }
+  .step-num { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: #B85C38; color: #fff; font-size: 12px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+  .step-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.6; }
+  .step-time { display: inline-block; font-size: 11px; color: #B85C38; font-weight: 500; margin-top: 4px; }
+
+  .tip-box { background: var(--color-background-secondary); border-left: 3px solid #B85C38; border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0; padding: 12px 14px; margin-bottom: 1.5rem; font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+  .tip-box strong { color: var(--color-text-primary); font-weight: 500; }
+
+  .servings-row { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+  .servings-label { font-size: 13px; color: var(--color-text-secondary); }
+  .servings-ctrl { display: flex; align-items: center; gap: 8px; }
+  .srv-btn { width: 28px; height: 28px; border-radius: 50%; border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); color: var(--color-text-primary); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
+  .srv-count { font-size: 15px; font-weight: 500; color: var(--color-text-primary); min-width: 20px; text-align: center; }
+</style>
+
+<div class="recipe-wrap">
+  <div class="hero">
+    <span class="badge">IIFYM Friendly</span>
+    <h1>Chicken Parmigiana</h1>
+    <p class="subtitle">Crispy, saucy, and high in protein</p>
+    <div class="meta-row">
+      <div class="meta-item"><span class="meta-label">Prep</span><span class="meta-val">15 min</span></div>
+      <div class="meta-item"><span class="meta-label">Cook</span><span class="meta-val">25 min</span></div>
+      <div class="meta-item"><span class="meta-label">Total</span><span class="meta-val">40 min</span></div>
+      <div class="meta-item"><span class="meta-label">Difficulty</span><span class="meta-val">Easy</span></div>
+      <div class="meta-item"><span class="meta-label">Servings</span><span class="meta-val" id="hero-srv">2</span></div>
+    </div>
+  </div>
+
+  <div class="macro-bar-section">
+    <div class="macro-header">
+      <span class="macro-title">Nutrition per serving</span>
+      <div style="text-align: right;">
+        <div class="calorie-big" id="cal-display">520</div>
+        <div class="calorie-label">kcal</div>
+      </div>
+    </div>
+
+    <div class="servings-row">
+      <span class="servings-label">Servings:</span>
+      <div class="servings-ctrl">
+        <button class="srv-btn" onclick="changeServings(-1)">−</button>
+        <span class="srv-count" id="srv-count">2</span>
+        <button class="srv-btn" onclick="changeServings(1)">+</button>
+      </div>
+    </div>
+
+    <div class="macro-grid">
+      <div class="macro-card protein">
+        <div class="amount" id="protein-val">52g</div>
+        <div class="name">Protein</div>
+        <div class="unit">40% of cals</div>
+      </div>
+      <div class="macro-card carbs">
+        <div class="amount" id="carbs-val">28g</div>
+        <div class="name">Carbs</div>
+        <div class="unit">22% of cals</div>
+      </div>
+      <div class="macro-card fat">
+        <div class="amount" id="fat-val">18g</div>
+        <div class="name">Fat</div>
+        <div class="unit">31% of cals</div>
+      </div>
+    </div>
+
+    <div class="bar-row">
+      <div class="bar-label-row"><span>Protein</span><span id="p-pct">40%</span></div>
+      <div class="bar-track"><div class="bar-fill protein" id="p-bar" style="width: 40%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label-row"><span>Carbs</span><span id="c-pct">22%</span></div>
+      <div class="bar-track"><div class="bar-fill carbs" id="c-bar" style="width: 22%"></div></div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label-row"><span>Fat</span><span id="f-pct">31%</span></div>
+      <div class="bar-track"><div class="bar-fill fat" id="f-bar" style="width: 31%"></div></div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="section-card">
+      <p class="section-title">Ingredients</p>
+      <ul class="ingredient-list" id="ingredient-list">
+        <li><span>Chicken breast</span><span class="qty">2 pieces</span></li>
+        <li><span>Marinara sauce</span><span class="qty">1 cup</span></li>
+        <li><span>Part-skim mozzarella</span><span class="qty">60g</span></li>
+        <li><span>Parmesan, grated</span><span class="qty">20g</span></li>
+        <li><span>Panko breadcrumbs</span><span class="qty">1/2 cup</span></li>
+        <li><span>Egg whites</span><span class="qty">2 large</span></li>
+        <li><span>Garlic powder</span><span class="qty">1 tsp</span></li>
+        <li><span>Italian seasoning</span><span class="qty">1 tsp</span></li>
+        <li><span>Olive oil spray</span><span class="qty">as needed</span></li>
+        <li><span>Salt & pepper</span><span class="qty">to taste</span></li>
+      </ul>
+    </div>
+
+    <div class="section-card">
+      <p class="section-title">Macro breakdown</p>
+      <ul class="ingredient-list">
+        <li><span>Chicken breast</span><span class="qty" style="color: #B85C38;">46g P</span></li>
+        <li><span>Mozzarella</span><span class="qty">4g P / 5g F</span></li>
+        <li><span>Parmesan</span><span class="qty">2g P / 2g F</span></li>
+        <li><span>Panko</span><span class="qty">18g C</span></li>
+        <li><span>Egg whites</span><span class="qty">7g P</span></li>
+        <li><span>Marinara</span><span class="qty">10g C</span></li>
+        <li><span>Olive oil spray</span><span class="qty">~1g F</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="steps-card">
+    <p class="section-title">Instructions</p>
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text">Preheat oven to 400°F (200°C). Line a baking sheet with a wire rack and coat lightly with olive oil spray.<span class="step-time">2 min</span></div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text">Pound each chicken breast to an even 1/2 inch thickness. Season both sides with salt, pepper, garlic powder, and Italian seasoning.<span class="step-time">5 min</span></div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text">Dip chicken in egg whites, then press firmly into panko breadcrumbs to coat. Place on the wire rack and spray the tops with olive oil spray.<span class="step-time">5 min</span></div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-text">Bake for 18 minutes until the crust is golden and internal temperature reaches 165°F (74°C).<span class="step-time">18 min</span></div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-text">Remove from oven. Spoon marinara sauce over each breast. Top with shredded mozzarella and grated parmesan.<span class="step-time">2 min</span></div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-text">Return to oven and broil for 3–4 minutes until cheese is bubbly and slightly golden. Let rest 2 minutes before serving.<span class="step-time">4 min</span></div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>IIFYM tip:</strong> Swap panko for crushed rice cakes to shave ~30 calories and 6g of carbs per serving without losing the crunch. Use part-skim mozzarella to keep fat in check while still getting that melt.
+  </div>
+
+  <button onclick="sendPrompt('Can you suggest a side dish that fits the macros for this chicken parm recipe?')" style="width: 100%; padding: 12px; font-family: inherit; font-size: 14px; cursor: pointer; border-radius: var(--border-radius-md);">
+    Suggest a macro-friendly side dish ↗
+  </button>
+</div>
+
+<script>
+  const BASE = {
+    servings: 2,
+    calories: 520,
+    protein: 52,
+    carbs: 28,
+    fat: 18
+  };
+
+  let servings = 2;
+
+  function changeServings(delta) {
+    servings = Math.max(1, Math.min(10, servings + delta));
+    const ratio = servings / BASE.servings;
+    const cal = Math.round(BASE.calories * ratio);
+    const p = Math.round(BASE.protein * ratio);
+    const c = Math.round(BASE.carbs * ratio);
+    const f = Math.round(BASE.fat * ratio);
+    const totalCals = p * 4 + c * 4 + f * 9;
+    const pPct = Math.round((p * 4 / totalCals) * 100);
+    const cPct = Math.round((c * 4 / totalCals) * 100);
+    const fPct = Math.round((f * 9 / totalCals) * 100);
+
+    document.getElementById('srv-count').textContent = servings;
+    document.getElementById('hero-srv').textContent = servings;
+    document.getElementById('cal-display').textContent = cal;
+    document.getElementById('protein-val').textContent = p + 'g';
+    document.getElementById('carbs-val').textContent = c + 'g';
+    document.getElementById('fat-val').textContent = f + 'g';
+    document.getElementById('p-bar').style.width = pPct + '%';
+    document.getElementById('c-bar').style.width = cPct + '%';
+    document.getElementById('f-bar').style.width = fPct + '%';
+    document.getElementById('p-pct').textContent = pPct + '%';
+    document.getElementById('c-pct').textContent = cPct + '%';
+    document.getElementById('f-pct').textContent = fPct + '%';
+  }
+</script>
